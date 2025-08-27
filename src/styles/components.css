@@ -1,0 +1,41 @@
+/* Component styles */
+
+.card {
+  @apply bg-white shadow-md rounded-lg overflow-hidden;
+}
+
+.card-header {
+  @apply bg-gray-200 px-4 py-2 border-b border-gray-300;
+}
+
+.card-body {
+  @apply p-4;
+}
+
+.modal {
+  @apply fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center;
+}
+
+.alert {
+  @apply border-l-4 p-4;
+}
+
+.alert-success {
+  @apply border-green-500 bg-green-100 text-green-700;
+}
+
+.alert-error {
+  @apply border-red-500 bg-red-100 text-red-700;
+}
+
+.table {
+  @apply w-full text-left table-auto;
+}
+
+.table th, .table td {
+  @apply border-b border-gray-200 px-4 py-2;
+}
+
+.table th {
+  @apply bg-gray-100;
+}

@@ -1,0 +1,19 @@
+/* Theme styles */
+
+:root {
+  --color-primary: #1d4ed8;
+  --color-secondary: #10b981;
+  --color-accent: #f59e0b;
+  --color-bg: #f3f4f6;
+  --color-text: #111827;
+}
+
+.theme-dark {
+  --color-bg: #1f2937;
+  --color-text: #f3f4f6;
+}
+
+.theme-light {
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+}

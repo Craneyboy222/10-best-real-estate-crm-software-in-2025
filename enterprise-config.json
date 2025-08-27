@@ -1,0 +1,15 @@
+{
+  "security": {
+    "rateLimiting": true,
+    "dataEncryption": "AES256",
+    "xssProtection": true
+  },
+  "logging": {
+    "level": "info",
+    "destination": "cloud"
+  },
+  "scaling": {
+    "auto": true,
+    "regions": ["us-east-1", "eu-west-1"]
+  }
+}

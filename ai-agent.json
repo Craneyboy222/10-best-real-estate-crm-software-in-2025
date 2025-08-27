@@ -1,0 +1,11 @@
+{
+  "agentType": "enterprise",
+  "features": [
+    "predictiveAnalytics",
+    "userBehaviorTracking",
+    "crmRecommendation"
+  ],
+  "apiLimits": {
+    "requestsPerMinute": 1000
+  }
+}

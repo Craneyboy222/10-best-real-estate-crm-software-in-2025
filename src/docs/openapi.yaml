@@ -1,0 +1,194 @@
+openapi: 3.0.0
+info:
+  title: Real Estate CRM Comparison API
+  version: '1.0.0'
+  description: API for comparing top real estate CRMs
+  contact:
+    name: Support Team
+    email: support@example.com
+servers:
+  - url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /crms:
+    get:
+      summary: Retrieves a list of top 10 CRMs
+      responses:
+        '200':
+          description: A list of CRMs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CRM'
+  /crms/{id}:
+    get:
+      summary: Retrieves detailed information about a specific CRM
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detailed CRM information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CRM'
+  /users/register:
+    post:
+      summary: Registers a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: User registered successfully
+  /users/login:
+    post:
+      summary: Authenticates a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: User authenticated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /reviews:
+    post:
+      summary: Submits a new review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+      responses:
+        '201':
+          description: Review submitted successfully
+  /reviews/{crmId}:
+    get:
+      summary: Retrieves reviews for a specific CRM
+      parameters:
+        - name: crmId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Review'
+  /favorites:
+    post:
+      summary: Adds a CRM to user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Favorite'
+      responses:
+        '201':
+          description: CRM added to favorites
+    get:
+      summary: Retrieves user's favorite CRMs
+      responses:
+        '200':
+          description: A list of favorite CRMs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CRM'
+  /favorites/{crmId}:
+    delete:
+      summary: Removes a CRM from user's favorites
+      parameters:
+        - name: crmId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: CRM removed from favorites
+components:
+  schemas:
+    CRM:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        features:
+          type: string
+        pricing:
+          type: string
+        rating:
+          type: number
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    Review:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        crm_id:
+          type: integer
+        rating:
+          type: integer
+        review:
+          type: string
+    Favorite:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        crm_id:
+          type: integer
